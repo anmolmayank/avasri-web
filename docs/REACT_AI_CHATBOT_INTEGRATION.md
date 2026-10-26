@@ -396,3 +396,33 @@ This document consolidates the implementation approach and file responsibilities
 ## 16. Summary
 
 The React chatbot integration extends the existing frontend with a reusable chat page and a floating widget. It uses the existing RTK Query client to call Node's `/api/v1/chat` endpoint, relies on the shared bearer-token setup, and routes AI generation through FastAPI and Ollama. The key implementation details are preserving the existing app architecture, keeping the chat mounted while minimized, handling same-tab login/logout notifications, maintaining responsive and accessible UI behavior, and verifying the complete request path end to end.
+
+
+## 10. Avasri-only help and page navigation
+
+The chat feature is now designed as an in-product help assistant rather than a general-purpose chatbot.
+
+### Request and response path
+
+1. The React page sends the user's text through the existing RTK Query `baseApi`. It does not send a role field.
+2. Node.js authenticates the JWT and resolves the active membership from `X-Property-Id`. The role is added on the server; the browser cannot choose its own Owner/Tenant role.
+3. FastAPI applies a deterministic app-scope gate before calling Ollama. Greetings receive a fixed welcome and unrelated requests receive a fixed refusal without consuming model inference.
+4. In-scope requests use Ollama's chat API with a dedicated Avasri system instruction.
+5. A separate allow-listed navigation resolver chooses a route for the authenticated role. The model does not create arbitrary URLs.
+6. React shows an **Open page** button when the backend includes a navigation suggestion. React Router navigates to that page; existing protected routes and backend authorization remain in force.
+
+### Important limitation
+
+This is a first version of an app-specific scope policy. The keyword gate is deterministic and covers common off-topic categories, but a finite vocabulary cannot perfectly understand every possible sentence. The system prompt is a second layer, not a mathematical guarantee. Add new supported app terminology and regression tests whenever the product adds features. For a stricter production system, prefer curated app-help documents/intents or an evaluated scope classifier in addition to this gate.
+
+The assistant is **not connected to live property, tenant, agreement, or payment data** by this change. It provides how-to guidance and navigation only. Do not describe it as having performed an action or looked up a user's records. Tenant answers must preserve the existing privacy rules.
+
+### Local verification
+
+From `avasri-api/ai-microservice`, with the Python dependencies installed and the required `MONGODB_URI` available in `.env`, run:
+
+```bash
+PYTHONPATH=. pytest -q tests/test_app_scope.py tests/test_chat.py
+```
+
+From `avasri-api`, run `npm run check`. From `avasri-web`, run `npm run check`. A successful test suite validates the guard and route selection; it does not prove that every adversarial phrasing will be categorized correctly.

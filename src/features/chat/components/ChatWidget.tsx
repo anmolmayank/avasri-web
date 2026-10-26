@@ -43,6 +43,7 @@ import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import MinimizeOutlinedIcon from "@mui/icons-material/MinimizeOutlined";
 
 import {
+  getSelectedPropertyId,
   hasAccessToken,
   subscribeToAuthSession,
 } from "@/features/auth/utils/authSession";
@@ -63,9 +64,9 @@ export function ChatWidget() {
    * Subscribe to authentication changes so the widget updates immediately
    * when the application logs in or clears the local session.
    */
-  const isAuthenticated = useSyncExternalStore(
+  const isChatAvailable = useSyncExternalStore(
     subscribeToAuthSession,
-    hasAccessToken,
+    () => hasAccessToken() && Boolean(getSelectedPropertyId()),
     () => false,
   );
 
@@ -86,7 +87,7 @@ export function ChatWidget() {
    */
 
   // Hide the launcher and panel when the user is unauthenticated.
-  if (!isAuthenticated) {
+  if (!isChatAvailable) {
     return null;
   }
 
@@ -167,7 +168,7 @@ export function ChatWidget() {
               sx={{ fontWeight: 600 }}
               noWrap
             >
-              AI Assistant
+              Avasri Assistant
             </Typography>
           </Box>
 
@@ -208,7 +209,7 @@ export function ChatWidget() {
             flexDirection: "column",
           }}
         >
-          <ChatPage compact />
+          <ChatPage compact onNavigate={() => setIsOpen(false)} />
         </Box>
       </Paper>
 
@@ -216,7 +217,7 @@ export function ChatWidget() {
           Floating Launcher
           ================================================================== */}
       {!isOpen && (
-        <Tooltip title="Chat with AI">
+        <Tooltip title="Chat with Avasri Assistant">
           <Fab
             color="primary"
             aria-label="Open AI assistant"

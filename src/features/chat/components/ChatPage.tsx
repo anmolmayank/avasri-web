@@ -12,17 +12,17 @@
  * ----------------
  * - Display conversation history.
  * - Submit messages through RTK Query.
- * - Optimistically display user messages during submission.
+ * - Immediately add user messages to the conversation.
  * - Show loading and error states.
  * - Validate user input.
  * - Support standalone and floating-widget layouts.
  *
  * Learning Notes
  * --------------
- * - useOptimistic provides immediate feedback while a request is pending.
- * - startTransition coordinates the optimistic submission flow.
+ * - User messages are committed to component state immediately.
  * - RTK Query manages the API request lifecycle.
- * - The conversation is stored locally in component state.
+ * - The detached async helper is explicitly marked with `void`, and catches
+ *   request errors internally so no rejected Promise is left unhandled.
  *
  * Architecture
  * ------------
@@ -32,8 +32,6 @@
  */
 
 import {
-  startTransition,
-  useOptimistic,
   useState,
   type ComponentProps,
   type KeyboardEvent,
@@ -53,6 +51,8 @@ import {
 import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
+import ArrowForwardOutlinedIcon from "@mui/icons-material/ArrowForwardOutlined";
+import { useNavigate } from "react-router-dom";
 
 import { useSendChatMessageMutation } from "../api";
 
@@ -83,6 +83,8 @@ interface ChatMessage {
 
   /** Message content. */
   content: string;
+  /** Optional safe in-app destination returned by the backend. */
+  navigation?: { label: string; path: string } | null;
 }
 
 
@@ -92,6 +94,9 @@ interface ChatMessage {
  * ============================================================================
  */
 interface ChatPageProps {
+  /** Called after a suggested destination is opened from the floating widget. */
+  readonly onNavigate?: () => void;
+
   /**
    * Enables a flexible layout when rendered inside the floating AI chat widget.
    *
@@ -139,6 +144,7 @@ function getErrorMessage(error: unknown): string {
  */
 export default function ChatPage({
   compact = false,
+  onNavigate,
 }: ChatPageProps) {
   /**
    * ------------------------------------------------------------------------
@@ -161,25 +167,15 @@ export default function ChatPage({
       id: "welcome",
       role: "assistant",
       content:
-        "Hello! I'm your local AI assistant. What would you like to know?",
+        "Hi! I'm Avasri Assistant. I can guide you around Avasri, explain the pages available to your role, and help with tenant, rental agreement, and maintenance workflows. What would you like to do?",
     },
   ]);
 
   /**
-   * ------------------------------------------------------------------------
-   * React 19: Optimistic Conversation
-   * ------------------------------------------------------------------------
-   *
-   * The optimistic message appears immediately while the request is pending.
-   * The confirmed messages state remains the source of truth.
+   * The messages state is the source of truth for the visible conversation.
+   * We append the user's message immediately, so useOptimistic is not needed.
    */
-  const [displayMessages, addOptimisticMessage] = useOptimistic<
-    ChatMessage[],
-    ChatMessage
-  >(messages, (currentMessages, optimisticMessage) => [
-    ...currentMessages,
-    optimisticMessage,
-  ]);
+  const displayMessages = messages;
 
   /**
    * ------------------------------------------------------------------------
@@ -198,14 +194,41 @@ export default function ChatPage({
 
   /** RTK Query mutation for the Node.js chat endpoint. */
   const [sendChatMessage, { isLoading }] = useSendChatMessageMutation();
+  const navigate = useNavigate();
 
   /**
-   * ------------------------------------------------------------------------
-   * Submit Message
-   * ------------------------------------------------------------------------
+   * Sends a message to the backend and appends the assistant reply.
    *
-   * Validates the input, clears the composer, and starts the API request.
-   * The optimistic user message is shown while the asynchronous action runs.
+   * This helper owns its error handling. Because the UI event handler should
+   * remain synchronous, its caller uses `void sendAssistantReply(message)` to
+   * explicitly mark the intentionally non-awaited Promise. The try/catch here
+   * ensures failures are converted into UI error state instead of escaping as
+   * unhandled Promise rejections.
+   */
+  const sendAssistantReply = async (message: string): Promise<void> => {
+    try {
+      const response = await sendChatMessage({ message }).unwrap();
+
+      const assistantMessage: ChatMessage = {
+        id: crypto.randomUUID(),
+        role: "assistant",
+        content: response.data.message,
+        navigation: response.data.navigation,
+      };
+
+      setMessages((previousMessages) => [
+        ...previousMessages,
+        assistantMessage,
+      ]);
+    } catch (error: unknown) {
+      setErrorMessage(getErrorMessage(error));
+    }
+  };
+
+  /**
+   * Validates input, clears the composer, commits the user's message, and
+   * starts the API request. The user's message appears immediately while the
+   * assistant response is being generated.
    */
   const submitMessage = (): void => {
     const message = input.trim();
@@ -233,45 +256,11 @@ export default function ChatPage({
     setInput("");
     setErrorMessage(null);
 
-    /**
-     * React 19: Async Transition
-     *
-     * The optimistic update remains active while the asynchronous action
-     * is pending. The confirmed conversation is updated when the request
-     * succeeds or fails.
-     */
-    startTransition(async () => {
-      addOptimisticMessage(userMessage);
+    // Commit the user message immediately so it stays visible during the API call.
+    setMessages((previousMessages) => [...previousMessages, userMessage]);
 
-      try {
-        // Send the request through the existing RTK Query endpoint.
-        const response = await sendChatMessage({ message }).unwrap();
-
-        const assistantMessage: ChatMessage = {
-          id: crypto.randomUUID(),
-          role: "assistant",
-          content: response.data.message,
-        };
-
-        // Commit the user message and AI response to confirmed history.
-        setMessages((previousMessages) => [
-          ...previousMessages,
-          userMessage,
-          assistantMessage,
-        ]);
-      } catch (error: unknown) {
-        /**
-         * Preserve the submitted user message even when the request fails.
-         * This avoids losing the user's input after an API error.
-         */
-        setMessages((previousMessages) => [
-          ...previousMessages,
-          userMessage,
-        ]);
-
-        setErrorMessage(getErrorMessage(error));
-      }
-    });
+    // Intentional fire-and-forget: sendAssistantReply catches request failures.
+    void sendAssistantReply(message);
   };
 
   /**
@@ -346,10 +335,10 @@ export default function ChatPage({
           </Avatar>
 
           <Box>
-            <Typography variant="h6">AI Assistant</Typography>
+            <Typography variant="h6">Avasri Assistant</Typography>
 
             <Typography variant="body2" sx={{ color: "text.secondary" }}>
-              Powered by your local Ollama model
+              Help with Avasri pages and workflows only
             </Typography>
           </Box>
         </Box>
@@ -373,6 +362,7 @@ export default function ChatPage({
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {displayMessages.map((message) => {
             const isUser = message.role === "user";
+            const navigation = message.navigation;
 
             return (
               <Box
@@ -421,6 +411,20 @@ export default function ChatPage({
                   >
                     {message.content}
                   </Typography>
+                  {!isUser && navigation && (
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      endIcon={<ArrowForwardOutlinedIcon />}
+                      onClick={() => {
+                        void navigate(navigation.path);
+                        onNavigate?.();
+                      }}
+                      sx={{ mt: 1, textTransform: "none", maxWidth: "100%" }}
+                    >
+                      {navigation.label}
+                    </Button>
+                  )}
                 </Paper>
 
                 {/* User Avatar */}
@@ -506,8 +510,8 @@ export default function ChatPage({
             fullWidth
             multiline
             maxRows={4}
-            label="Ask your AI assistant"
-            placeholder="Type a message…"
+            label="Ask Avasri Assistant"
+            placeholder="Ask about tenants, agreements, or maintenance…"
             value={input}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={handleKeyDown}
