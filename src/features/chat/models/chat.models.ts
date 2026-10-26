@@ -22,12 +22,20 @@ export interface ChatRequest {
 /**
  * Chat result returned by the FastAPI microservice through Node.js.
  */
-export interface ChatResult {
-  /** Generated response from the local language model. */
-  message: string;
+export interface ChatNavigation {
+  /** Human-readable label for the button, e.g. "Open Tenants". */
+  label: string;
+  /** In-app route selected from the backend's role-specific allow-list. */
+  path: string;
+}
 
-  /** AI provider identifier, currently "ollama". */
+export interface ChatResult {
+  /** Generated response or fixed app-scope/policy response. */
+  message: string;
+  /** "ollama" for model output; "policy" for deterministic responses. */
   provider: string;
+  /** Optional app destination selected by the backend. */
+  navigation: ChatNavigation | null;
 }
 
 /**
