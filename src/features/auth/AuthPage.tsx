@@ -66,7 +66,7 @@ const AuthPage = () => {
           flex: 1,
           flexDirection: "column",
           justifyContent: "center",
-          background: "linear-gradient(145deg, #214B39 0%, #285C49 62%, #47765E 100%)",
+          background: "linear-gradient(145deg, #0E3B2E 0%, #1F7A4C 68%, #A8D5A1 140%)",
           color: "common.white",
           p: 8,
         }}
@@ -77,7 +77,7 @@ const AuthPage = () => {
             <Typography variant="h3" sx={{ fontWeight: 800, letterSpacing: -1.5, fontSize: 36 }}>
             Avasri
           </Typography>
-            <Typography sx={{ color: "#D5E5D5", fontSize: 13 }}>From land to living.</Typography>
+            <Typography sx={{ color: "#E4F1E5", fontSize: 13 }}>From land to living.</Typography>
           </Box>
         </Stack>
 
@@ -94,15 +94,15 @@ const AuthPage = () => {
           Your properties, thoughtfully managed.
         </Typography>
 
-        <Typography sx={{ color: "#D5E5D5", maxWidth: 440, mb: 4, mt: 1, lineHeight: 1.8 }}>
+        <Typography sx={{ color: "#E4F1E5", maxWidth: 440, mb: 4, mt: 1, lineHeight: 1.8 }}>
           One calm, connected workspace for property owners and a simple, secure portal for tenants.
         </Typography>
 
         <Stack spacing={2}>
-          <Typography sx={{ color: "#EAF3E8" }}>✓ Tenant and rental agreement management</Typography>
-          <Typography sx={{ color: "#EAF3E8" }}>✓ Role-based owner and tenant experiences</Typography>
-          <Typography sx={{ color: "#EAF3E8" }}>✓ Maintenance requests and status tracking</Typography>
-          <Typography sx={{ color: "#EAF3E8" }}>✓ Local AI assistant for help and guidance</Typography>
+          <Typography sx={{ color: "#F3F8F4" }}>✓ Tenant and rental agreement management</Typography>
+          <Typography sx={{ color: "#F3F8F4" }}>✓ Role-based owner and tenant experiences</Typography>
+          <Typography sx={{ color: "#F3F8F4" }}>✓ Maintenance requests and status tracking</Typography>
+          <Typography sx={{ color: "#F3F8F4" }}>✓ Local AI assistant for help and guidance</Typography>
         </Stack>
       </Box>
 
@@ -133,7 +133,7 @@ const AuthPage = () => {
             maxWidth: 440,
             p: 5,
             borderRadius: 3,
-            border: "1px solid #DCE6DE",
+            border: "1px solid #DCE7DF",
             boxShadow: "0 16px 50px rgba(33, 75, 57, 0.10)",
           }}
         >

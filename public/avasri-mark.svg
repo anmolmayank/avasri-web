@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Avasri brand mark</title>
+  <path d="M8.5 55.5V29L32 9L55.5 29V55.5"
+        stroke="#0E3B2E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="31" width="9" height="9" rx="2" fill="#1F7A4C"/>
+  <rect x="35" y="31" width="9" height="9" rx="2" fill="#1F7A4C"/>
+  <rect x="22" y="44" width="9" height="9" rx="2" fill="#1F7A4C"/>
+  <rect x="35" y="44" width="9" height="9" rx="2" fill="#1F7A4C"/>
+  <path d="M48.5 12.5C49.8 6.9 54.2 3.8 60 3.5C59.8 9.6 56.4 14.2 50.1 15.6"
+        fill="#1F7A4C"/>
+  <path d="M50.5 14.4C52.2 11.2 55 8.1 58.4 5.9"
+        stroke="#F3F8F4" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

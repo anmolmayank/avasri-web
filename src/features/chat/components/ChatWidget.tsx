@@ -10,7 +10,8 @@
  *
  * Responsibilities
  * ----------------
- * - Display the launcher only when an access token exists.
+ * - Display the launcher only inside an authenticated workspace with an
+ *   active selected property membership.
  * - Open and minimize the responsive chat panel.
  * - Preserve the conversation while the panel is minimized.
  * - Hide the widget when the authentication session is cleared.
@@ -18,8 +19,9 @@
  *
  * Learning Notes
  * --------------
- * useSyncExternalStore synchronizes React with the authentication session
- * utility. Token presence alone does not guarantee server-side authorization.
+ * The widget is mounted by WorkspaceLayout, which is rendered only after
+ * ProtectedRoute has verified the current identity and active role membership.
+ * useSyncExternalStore then keeps visibility synchronized with session changes.
  *
  * The chat panel remains mounted while minimized so that ChatPage retains
  * its local state. Clearing the authentication session unmounts the widget.
@@ -43,7 +45,7 @@ import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import MinimizeOutlinedIcon from "@mui/icons-material/MinimizeOutlined";
 
 import {
-  getSelectedPropertyId,
+  getSelectedMembership,
   hasAccessToken,
   subscribeToAuthSession,
 } from "@/features/auth/utils/authSession";
@@ -66,7 +68,7 @@ export function ChatWidget() {
    */
   const isChatAvailable = useSyncExternalStore(
     subscribeToAuthSession,
-    () => hasAccessToken() && Boolean(getSelectedPropertyId()),
+    () => hasAccessToken() && Boolean(getSelectedMembership()),
     () => false,
   );
 

@@ -1,3 +1,4 @@
+import "./styles/avasri-brand.css";
 /**
  * ============================================================================
  * Application Entry Point

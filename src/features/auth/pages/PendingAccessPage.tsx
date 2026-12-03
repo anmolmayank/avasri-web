@@ -27,8 +27,8 @@ export default function PendingAccessPage() {
   const disabled = user.accountStatus === "disabled";
   const pendingMemberships = user.memberships.filter((membership) => membership.status === "pending");
   return (
-    <Box sx={{ minHeight: "100vh", display: "grid", placeItems: "center", bgcolor: "#F4F7F2", px: 2, py: 4 }}>
-      <Paper elevation={0} sx={{ width: "100%", maxWidth: 550, p: { xs: 3, sm: 5 }, borderRadius: 4, border: "1px solid #DCE6DE", textAlign: "center" }}>
+    <Box sx={{ minHeight: "100vh", display: "grid", placeItems: "center", bgcolor: "#F3F8F4", px: 2, py: 4 }}>
+      <Paper elevation={0} sx={{ width: "100%", maxWidth: 550, p: { xs: 3, sm: 5 }, borderRadius: 4, border: "1px solid #DCE7DF", textAlign: "center" }}>
         <Stack direction="row" spacing={1.25} sx={{ justifyContent: "center", alignItems: "center", mb: 3 }}>
           <BrandMark size={38} />
           <Box sx={{ textAlign: "left" }}>
@@ -39,7 +39,7 @@ export default function PendingAccessPage() {
         <Box sx={{ width: 64, height: 64, mx: "auto", mb: 2, display: "grid", placeItems: "center", borderRadius: 3, bgcolor: disabled ? "#FDE9E7" : "#FFF3D6", color: disabled ? "#B42318" : "#9A6700" }}>
           {disabled ? <ApartmentRoundedIcon fontSize="large" /> : <HourglassTopRoundedIcon fontSize="large" />}
         </Box>
-        <Typography sx={{ fontSize: 26, fontWeight: 800, color: "#20342B" }}>{disabled ? "Account disabled" : "Waiting for property access"}</Typography>
+        <Typography sx={{ fontSize: 26, fontWeight: 800, color: "#17352B" }}>{disabled ? "Account disabled" : "Waiting for property access"}</Typography>
         <Typography sx={{ color: "text.secondary", mt: 1, lineHeight: 1.75, fontSize: 14 }}>
           {disabled
             ? "This account has been disabled. Contact your property administrator if you believe this is a mistake."
