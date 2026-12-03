@@ -28,7 +28,6 @@ import { BrowserRouter } from "react-router-dom";
 
 import { theme } from "@/theme";
 import { AppRoutes } from "@/routes";
-import { ChatWidget } from "@/features/chat/components";
 
 /**
  * ============================================================================
@@ -44,8 +43,6 @@ const App = () => {
         {/* Application route configuration */}
         <AppRoutes />
 
-        {/* Global floating AI assistant */}
-        <ChatWidget />
       </BrowserRouter>
     </ThemeProvider>
   );

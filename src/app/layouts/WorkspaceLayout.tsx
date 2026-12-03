@@ -45,6 +45,7 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { useAppDispatch } from "@/app/hooks/useAppDispatch";
 import BrandMark from "@/shared/components/BrandMark";
+import { ChatWidget } from "@/features/chat/components";
 import { baseApi } from "@/app/api/baseApi";
 import { ROUTES } from "@/shared/constants";
 import { clearAuthSession, getActiveMemberships, getAuthenticatedUser, getSelectedMembership } from "@/features/auth/utils/authSession";
@@ -260,6 +261,10 @@ export default function WorkspaceLayout({ role }: WorkspaceLayoutProps) {
           <Typography sx={{ fontSize: 13 }}>Sign out</Typography>
         </MenuItem>
       </Menu>
+
+      {/* The assistant belongs to an authenticated Owner/Tenant workspace,
+          not the public login, registration, or access-pending screens. */}
+      <ChatWidget />
     </Box>
   );
 }

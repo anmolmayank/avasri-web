@@ -58,20 +58,20 @@ export default function PropertySelectionPage() {
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "#F4F7F2", px: { xs: 2, md: 4 }, py: { xs: 4, md: 7 } }}>
+    <Box sx={{ minHeight: "100vh", bgcolor: "#F3F8F4", px: { xs: 2, md: 4 }, py: { xs: 4, md: 7 } }}>
       <Box sx={{ width: "100%", maxWidth: 900, mx: "auto" }}>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 4 }}>
           <BrandMark size={48} />
-          <Box><Typography sx={{ fontSize: 25, fontWeight: 800, color: "#20342B" }}>Choose a property</Typography><Typography sx={{ color: "text.secondary", fontSize: 13.5 }}>Welcome, {user.name}. Select the property you want to open.</Typography></Box>
+          <Box><Typography sx={{ fontSize: 25, fontWeight: 800, color: "#17352B" }}>Choose a property</Typography><Typography sx={{ color: "text.secondary", fontSize: 13.5 }}>Welcome, {user.name}. Select the property you want to open.</Typography></Box>
         </Stack>
 
         <Stack spacing={1.5}>
           {active.map((membership) => (
-            <Card key={membership.membershipId} elevation={0} sx={{ border: "1px solid #DCE6DE", borderRadius: 3, overflow: "hidden" }}>
+            <Card key={membership.membershipId} elevation={0} sx={{ border: "1px solid #DCE7DF", borderRadius: 3, overflow: "hidden" }}>
               <CardActionArea onClick={() => chooseProperty(membership.propertyId, membership.role)}>
                 <CardContent sx={{ p: 2.5 }}>
                   <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-                    <Avatar variant="rounded" sx={{ bgcolor: membership.role === "owner" ? "#E7EEE5" : "#DCE9D8", color: membership.role === "owner" ? "#47765E" : "#285C49", width: 46, height: 46 }}><ApartmentRoundedIcon /></Avatar>
+                    <Avatar variant="rounded" sx={{ bgcolor: membership.role === "owner" ? "#EAF3EB" : "#A8D5A1", color: membership.role === "owner" ? "#1F7A4C" : "#0E3B2E", width: 46, height: 46 }}><ApartmentRoundedIcon /></Avatar>
                     <Box sx={{ minWidth: 0, flex: 1 }}>
                       <Typography sx={{ fontWeight: 750, fontSize: 15 }}>{membership.propertyName}</Typography>
                       <Typography sx={{ color: "text.secondary", fontSize: 12.5, mt: 0.3 }}>Open {membership.role === "owner" ? "Owner workspace" : "Tenant portal"}</Typography>
@@ -89,7 +89,7 @@ export default function PropertySelectionPage() {
           You also have {pending.length} pending {pending.length === 1 ? "property membership" : "property memberships"}. These properties remain unavailable until an Owner finishes setup.
         </Alert>}
 
-        {active.some((membership) => membership.role === "owner") && <Paper component="form" onSubmit={handleCreateProperty} elevation={0} sx={{ mt: 4, p: { xs: 2, sm: 2.5 }, border: "1px solid #DCE6DE", borderRadius: 3 }}>
+        {active.some((membership) => membership.role === "owner") && <Paper component="form" onSubmit={handleCreateProperty} elevation={0} sx={{ mt: 4, p: { xs: 2, sm: 2.5 }, border: "1px solid #DCE7DF", borderRadius: 3 }}>
           <Typography sx={{ fontSize: 15, fontWeight: 800, mb: 0.5 }}>Create another property</Typography>
           <Typography sx={{ fontSize: 12.5, color: "text.secondary", mb: 2 }}>You will automatically become an Owner of the new property.</Typography>
           <Stack spacing={1.25}>

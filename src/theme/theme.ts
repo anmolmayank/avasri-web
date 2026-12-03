@@ -1,6 +1,6 @@
 /**
  * Global Material UI theme for Avasri.
- * Keep the core palette centralized so shared controls and pages feel consistent.
+ * Palette aligned with the official Avasri Brand Identity Board.
  */
 import { createTheme } from "@mui/material/styles";
 
@@ -8,28 +8,28 @@ const theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#285C49",
-      light: "#4F7D66",
-      dark: "#1E4636",
+      main: "#0E3B2E",
+      light: "#1F7A4C",
+      dark: "#082B21",
       contrastText: "#FFFFFF",
     },
     secondary: {
-      main: "#45664C",
-      light: "#DCE9D8",
-      dark: "#2E4735",
+      main: "#1F7A4C",
+      light: "#A8D5A1",
+      dark: "#145A38",
       contrastText: "#FFFFFF",
     },
     background: {
-      default: "#F4F7F2",
+      default: "#F3F8F4",
       paper: "#FFFFFF",
     },
     text: {
-      primary: "#20342B",
-      secondary: "#65746A",
+      primary: "#17352B",
+      secondary: "#59665F",
     },
-    divider: "#DCE6DE",
+    divider: "#DCE7DF",
     success: {
-      main: "#28734D",
+      main: "#1F7A4C",
     },
   },
   typography: {
@@ -40,12 +40,16 @@ const theme = createTheme({
     button: { textTransform: "none", fontWeight: 600 },
   },
   shape: {
-    borderRadius: 10,
+    borderRadius: 12,
   },
   components: {
     MuiButton: {
       styleOverrides: {
-        root: { borderRadius: 9 },
+        root: { borderRadius: 10 },
+        containedPrimary: {
+          boxShadow: "none",
+          "&:hover": { boxShadow: "none", backgroundColor: "#1F7A4C" },
+        },
       },
     },
     MuiPaper: {
@@ -55,7 +59,7 @@ const theme = createTheme({
     },
     MuiOutlinedInput: {
       styleOverrides: {
-        notchedOutline: { borderColor: "#DCE6DE" },
+        notchedOutline: { borderColor: "#DCE7DF" },
       },
     },
   },
